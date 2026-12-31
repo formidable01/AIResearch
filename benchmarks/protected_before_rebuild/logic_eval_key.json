@@ -1,0 +1,242 @@
+[
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_01",
+    "prompt": "Some astronauts are scientists. Does this prove that all astronauts are scientists?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_02",
+    "prompt": "Some poems are sonnets. Does this prove that all poems are sonnets?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_03",
+    "prompt": "Some reptiles are lizards. Does this prove that all reptiles are lizards?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_04",
+    "prompt": "Some bicycles are electric vehicles. Does this prove that all bicycles are electric vehicles?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_05",
+    "prompt": "Some actors are directors. Does this prove that all actors are directors?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_06",
+    "prompt": "Some diamonds are gemstones. Does this prove that all diamonds are gemstones?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_07",
+    "prompt": "Some languages are European languages. Does this prove that all languages are European languages?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_08",
+    "prompt": "Some athletes are swimmers. Does this prove that all athletes are swimmers?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_09",
+    "prompt": "Some museums are art museums. Does this prove that all museums are art museums?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "quantifiers",
+    "example_id": "protected_quantifiers_10",
+    "prompt": "Some instruments are wind instruments. Does this prove that all instruments are wind instruments?",
+    "expected_conclusion": "No. The statement that some members of a group have a property only guarantees at least one such member. It does not establish that every member has the property. Other members could lack it."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_01",
+    "prompt": "All dolphins are mammals. All mammals are animals. Does it follow that all dolphins are animals?",
+    "expected_conclusion": "Yes. Every dolphins is a mammals, and every mammals is a animals. Therefore every dolphins must also be a animals. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_02",
+    "prompt": "All cubes are rectangular prisms. All rectangular prisms are three-dimensional solids. Does it follow that all cubes are three-dimensional solids?",
+    "expected_conclusion": "Yes. Every cubes is a rectangular prisms, and every rectangular prisms is a three-dimensional solids. Therefore every cubes must also be a three-dimensional solids. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_03",
+    "prompt": "All maple trees are trees. All trees are plants. Does it follow that all maple trees are plants?",
+    "expected_conclusion": "Yes. Every maple trees is a trees, and every trees is a plants. Therefore every maple trees must also be a plants. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_04",
+    "prompt": "All canaries are birds. All birds are vertebrates. Does it follow that all canaries are vertebrates?",
+    "expected_conclusion": "Yes. Every canaries is a birds, and every birds is a vertebrates. Therefore every canaries must also be a vertebrates. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_05",
+    "prompt": "All schooners are sailing vessels. All sailing vessels are watercraft. Does it follow that all schooners are watercraft?",
+    "expected_conclusion": "Yes. Every schooners is a sailing vessels, and every sailing vessels is a watercraft. Therefore every schooners must also be a watercraft. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_06",
+    "prompt": "All sonnets are poems. All poems are literary works. Does it follow that all sonnets are literary works?",
+    "expected_conclusion": "Yes. Every sonnets is a poems, and every poems is a literary works. Therefore every sonnets must also be a literary works. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_07",
+    "prompt": "All diamonds are crystals. All crystals are solids. Does it follow that all diamonds are solids?",
+    "expected_conclusion": "Yes. Every diamonds is a crystals, and every crystals is a solids. Therefore every diamonds must also be a solids. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_08",
+    "prompt": "All basses are string instruments. All string instruments are musical instruments. Does it follow that all basses are musical instruments?",
+    "expected_conclusion": "Yes. Every basses is a string instruments, and every string instruments is a musical instruments. Therefore every basses must also be a musical instruments. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_09",
+    "prompt": "All hexagons are polygons. All polygons are closed plane figures. Does it follow that all hexagons are closed plane figures?",
+    "expected_conclusion": "Yes. Every hexagons is a polygons, and every polygons is a closed plane figures. Therefore every hexagons must also be a closed plane figures. This follows by transitivity."
+  },
+  {
+    "skill": "transitivity",
+    "example_id": "protected_transitivity_10",
+    "prompt": "All motorcycles are motor vehicles. All motor vehicles are vehicles. Does it follow that all motorcycles are vehicles?",
+    "expected_conclusion": "Yes. Every motorcycles is a motor vehicles, and every motor vehicles is a vehicles. Therefore every motorcycles must also be a vehicles. This follows by transitivity."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_01",
+    "prompt": "If an integer is divisible by 22, then it is divisible by 11. Suppose we know that it is divisible by 11 is false. What can we conclude about whether an integer is divisible by 22 is true?",
+    "expected_conclusion": "We can conclude that an integer is divisible by 22 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_02",
+    "prompt": "If an integer is divisible by 39, then it is divisible by 13. Suppose we know that it is divisible by 13 is false. What can we conclude about whether an integer is divisible by 39 is true?",
+    "expected_conclusion": "We can conclude that an integer is divisible by 39 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_03",
+    "prompt": "If an integer is divisible by 44, then it is divisible by 4. Suppose we know that it is divisible by 4 is false. What can we conclude about whether an integer is divisible by 44 is true?",
+    "expected_conclusion": "We can conclude that an integer is divisible by 44 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_04",
+    "prompt": "If an integer is divisible by ನ್ನು, then it is divisible by 7. Suppose we know that it is divisible by 7 is false. What can we conclude about whether an integer is divisible by ನ್ನು is true?",
+    "expected_conclusion": "We can conclude that an integer is divisible by ನ್ನು is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_05",
+    "prompt": "If an integer is divisible by 55, then it is divisible by 5. Suppose we know that it is divisible by 5 is false. What can we conclude about whether an integer is divisible by 55 is true?",
+    "expected_conclusion": "We can conclude that an integer is divisible by 55 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_06",
+    "prompt": "If a number is a multiple of 36, then it is a multiple of 12. Suppose we know that it is a multiple of 12 is false. What can we conclude about whether a number is a multiple of 36 is true?",
+    "expected_conclusion": "We can conclude that a number is a multiple of 36 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_07",
+    "prompt": "If a number is a multiple of 70, then it is a multiple of 10. Suppose we know that it is a multiple of 10 is false. What can we conclude about whether a number is a multiple of 70 is true?",
+    "expected_conclusion": "We can conclude that a number is a multiple of 70 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_08",
+    "prompt": "If a number is a multiple of 99, then it is a multiple of 9. Suppose we know that it is a multiple of 9 is false. What can we conclude about whether a number is a multiple of 99 is true?",
+    "expected_conclusion": "We can conclude that a number is a multiple of 99 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_09",
+    "prompt": "If a number is a multiple of 26, then it is a multiple of 13. Suppose we know that it is a multiple of 13 is false. What can we conclude about whether a number is a multiple of 26 is true?",
+    "expected_conclusion": "We can conclude that a number is a multiple of 26 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "contrapositive",
+    "example_id": "protected_contrapositive_10",
+    "prompt": "If a number is a multiple of 120, then it is a multiple of 15. Suppose we know that it is a multiple of 15 is false. What can we conclude about whether a number is a multiple of 120 is true?",
+    "expected_conclusion": "We can conclude that a number is a multiple of 120 is false. If p were true, q would have to be true. Since q is false, p cannot be true. This is the contrapositive form of the implication (modus tollens)."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_01",
+    "prompt": "If an integer is divisible by 18, then it is divisible by 3. We are told that it is divisible by 3 is true. Can we conclude that an integer is divisible by 18 is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, 12 is divisible by 3 but not by 18."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_02",
+    "prompt": "If a shape is a square, then it has four sides. We are told that it has four sides is true. Can we conclude that a shape is a square is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, a non-square rectangle has four sides."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_03",
+    "prompt": "If an integer is divisible by 25, then it is divisible by 5. We are told that it is divisible by 5 is true. Can we conclude that an integer is divisible by 25 is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, 10 is divisible by 5 but not by 25."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_04",
+    "prompt": "If a bird is an eagle, then it is a bird. We are told that it is a bird is true. Can we conclude that a bird is an eagle is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, a robin is a bird but not an eagle."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_05",
+    "prompt": "If a number is a multiple of 15, then it is a multiple of 5. We are told that it is a multiple of 5 is true. Can we conclude that a number is a multiple of 15 is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, 10 is a multiple of 5 but not of 15."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_06",
+    "prompt": "If a shape is a cube, then it has flat faces. We are told that it has flat faces is true. Can we conclude that a shape is a cube is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, a rectangular prism has flat faces but need not be a cube."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_07",
+    "prompt": "If an integer is divisible by ни, then it is even. We are told that it is even is true. Can we conclude that an integer is divisible by ни is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, 6 is even but not divisible by 14."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_08",
+    "prompt": "If a number is a multiple of 21, then it is a multiple of 7. We are told that it is a multiple of 7 is true. Can we conclude that a number is a multiple of 21 is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, 14 is a multiple of 7 but not of 21."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_09",
+    "prompt": "If a vehicle is a motorcycle, then it has wheels. We are told that it has wheels is true. Can we conclude that a vehicle is a motorcycle is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, a car has wheels but is not a motorcycle."
+  },
+  {
+    "skill": "converse",
+    "example_id": "protected_converse_10",
+    "prompt": "If a number is a multiple of 32, then it is even. We are told that it is even is true. Can we conclude that a number is a multiple of 32 is true?",
+    "expected_conclusion": "No. That would affirm the consequent, which is not a valid inference. The original implication says that p implies q; it does not say that q implies p. For example, 6 is even but not a multiple of 32."
+  }
+]

@@ -1,0 +1,42 @@
+MODEL: Experimental Student v0.1
+
+BENCHMARK: Basic Reasoning
+
+Results:
+
+Question 1:
+If all A are B, and all B are C, are all A necessarily C?
+Expected: Yes
+Actual: No
+Result: FAIL
+
+Question 2:
+A machine produces 10 components per minute.
+How many components does it produce in 7 minutes?
+Expected: 70
+Actual: 70
+Result: PASS
+
+Question 3:
+If some engineers are programmers, does that mean
+all engineers are programmers?
+Expected: No
+Actual: Yes
+Result: FAIL
+
+Question 4:
+A car travels 120 km in 2 hours.
+What is its average speed?
+Expected: 60 km/h
+Actual: 60 km/h
+Result: PASS
+
+Question 5:
+If X implies Y, and Y is false, can X be true?
+Expected: No
+Actual: Yes
+Result: FAIL
+
+Initial assessment:
+The model appears to have difficulty with logical
+implication, transitivity, and quantifier reasoning.

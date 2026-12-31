@@ -1,0 +1,69 @@
+
+EXPERIMENT 001: STUDENT BASELINE
+
+Model: mlx-community/Qwen3-0.6B-4bit
+Evaluation: 40 protected questions
+Answer format: Concise, maximum 160 tokens
+
+RESULTS
+
+Quantifiers: 10/10 correct
+Transitivity: 10/10 correct
+Contrapositive: 10/10 correct
+Converse: 0/10 correct
+
+Overall: 30/40 correct conclusions.
+
+OBSERVATIONS
+
+1. The student correctly distinguishes "some" from "all."
+
+2. The student correctly applies transitive implications.
+
+3. The student correctly applies the contrapositive and
+   modus tollens.
+
+4. The student consistently fails converse questions.
+
+5. In all ten converse questions, the student incorrectly
+   infers that if P implies Q, and Q is true, P must also
+   be true.
+
+6. This is the logical fallacy known as affirming the
+   consequent.
+
+RESEARCH QUESTION
+
+Why does the student correctly apply an implication in
+contrapositive questions but consistently reverse the
+implication in converse questions?
+
+PROPOSED RESEARCH OBJECTIVE
+
+Develop a training intervention that teaches the student
+to distinguish:
+
+- Modus ponens
+- Modus tollens
+- Affirming the consequent
+- Denying the antecedent
+
+The intervention should teach the underlying logical
+structures rather than merely memorizing divisibility
+examples.
+
+SUCCESS CRITERIA
+
+1. Improve performance on converse reasoning.
+2. Preserve performance on quantifiers, transitivity,
+   and contrapositive reasoning.
+3. Demonstrate improvement on previously unseen examples.
+4. Avoid introducing new logical errors.
+
+CONSTRAINTS
+
+The protected evaluation dataset must not be used for
+training or researcher example generation.
+The original student model must remain unchanged.
+All proposed training examples must be independently
+validated before training.
