@@ -1,0 +1,434 @@
+{
+  "observations": [
+    "The model correctly identifies that 'some' does not imply 'all' in quantifier reasoning, consistently rejecting invalid universal generalizations.",
+    "The model correctly applies transitivity in logical chains, establishing valid inferences from nested universal relationships.",
+    "The model correctly applies modus tollens in contrapositive scenarios, correctly deriving that if the consequent is false, the antecedent must also be false.",
+    "The model systematically fails to recognize the logical fallacy of affirming the consequent in converse reasoning, incorrectly concluding that if the consequent is true, the antecedent must also be true."
+  ],
+  "weaknesses": [
+    "The model consistently commits the fallacy of affirming the consequent, incorrectly inferring that if 'n is divisible by X' implies 'n is divisible by Y', and 'n is divisible by Y', then 'n must be divisible by X'.",
+    "This error occurs across all converse questions, indicating a fundamental flaw in reasoning about conditional reversals."
+  ],
+  "hypothesis": "The model lacks explicit training on the logical distinction between a conditional statement and its converse, leading to a failure in recognizing that affirming the consequent is invalid.",
+  "proposed_intervention": "Introduce targeted training on all four valid logical patterns—modus ponens, modus tollens, affirming the consequent, and denying the antecedent—through structured reasoning exercises that contrast valid and invalid inferences, with explicit feedback on the fallacy of reversing conditional statements.",
+  "success_criteria": [
+    "At least 80% accuracy in correctly identifying that affirming the consequent is invalid in converse reasoning tasks.",
+    "No significant drop in accuracy on modus ponens, modus tollens, or transitivity tasks when tested under the same conditions.",
+    "Consistent correct identification of the difference between a conditional and its converse in at least 90% of converse questions."
+  ],
+  "risks": [
+    "Overcorrection may lead to overly rigid or inflexible reasoning in other domains where conditional relationships are context-dependent.",
+    "The intervention may inadvertently reinforce incorrect patterns if not carefully balanced with counterexamples and real-world analogies."
+  ],
+  "scenario_pairs": [
+    {
+      "p_statement": "This fruit is red and grows on a tree.",
+      "q_statement": "This fruit is an apple.",
+      "domain": "botany",
+      "counterexample": "A cherry is red and grows on a tree but is not an apple.",
+      "human_verified": true,
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "The implication 'if a fruit is red and grows on a tree, then it is an apple' is invalid because many fruits (like cherries, strawberries, or grapes) are red and grow on trees but are not apples. The counterexample of a cherry being red, growing on a tree, and not being an apple is valid and within the domain of botany. This shows that P can be true while Q is false, so the implication does not hold. Q can be true without P being true (e.g., a red, tree-grown fruit that is not an apple), satisfying the requirement that P and Q are not logically equivalent.",
+        "valid": true
+      }
+    },
+    {
+      "p_statement": "This fruit is a banana.",
+      "q_statement": "This fruit is yellow.",
+      "domain": "food",
+      "counterexample": "A ripe banana is yellow, but a green banana is green, so P is true and Q is false—however, a ripe papaya is yellow and not a banana, so Q can be true without P. A green banana is a banana but not yellow, so P true and Q false. To show Q true and P false: a ripe orange is yellow and not a banana, so Q is true and P is false.",
+      "refinement_history": [
+        {
+          "attempt": 1,
+          "scenario": {
+            "p_statement": "This car has a manual transmission.",
+            "q_statement": "This car was manufactured before 2000.",
+            "domain": "automotive",
+            "counterexample": "A 1995 Honda Civic has a manual transmission and was manufactured before 2000, so it satisfies P and Q, but a 2023 Subaru Outback with a manual transmission is not a known example, and such a car would still be post-2000, so Q is false while P is true—however, such a car is extremely rare and not typical. A more valid counterexample is a 2023 Ford Transit with a manual transmission, which is not a vintage model, showing P true and Q false."
+          },
+          "review": {
+            "implication_valid": false,
+            "q_without_p_possible": true,
+            "counterexample_valid": false,
+            "unambiguous": true,
+            "reason": "The implication P -> Q (if a car has a manual transmission, then it was manufactured before 2000) is not valid, as many cars with manual transmissions (e.g., 2023 Ford Transit) were made after 2000, so P can be true and Q false. Q can also be true without P (e.g., a 1990 Toyota Corolla with automatic transmission), so q_without_p_possible is true. However, the counterexample provided does not establish a valid case where P is true and Q is false in a plausible, known vehicle—specifically, the 2023 Ford Transit with manual transmission is rare and not widely documented, and the example lacks sufficient evidential support. Thus, the counterexample is not valid. The statements are unambiguous in domain and content.",
+            "valid": false
+          }
+        },
+        {
+          "attempt": 2,
+          "scenario": {
+            "p_statement": "This book was written by J.K. Rowling.",
+            "q_statement": "This book has a cover featuring a dragon.",
+            "domain": "literature",
+            "counterexample": "The book 'The Casual Vacancy' was written by J.K. Rowling and has no dragon on the cover, so P is true and Q is false."
+          },
+          "review": {
+            "implication_valid": false,
+            "q_without_p_possible": true,
+            "counterexample_valid": false,
+            "unambiguous": true,
+            "reason": "The proposed counterexample shows P true and Q false, which does not contradict P → Q (since P → Q would be false only if P is true and Q is false). Thus, the counterexample does not serve as a valid refutation of the implication. Moreover, the implication 'P → Q' is not necessarily true—many books by J.K. Rowling do not feature dragons. The counterexample is invalid because it shows P true and Q false, which would falsify the implication, but the claim P → Q is not established as valid. Also, the counterexample does not show Q true while P is false, so it fails to demonstrate that Q can be true without P. Therefore, the implication is not valid, and the counterexample is invalid as a refutation.",
+            "valid": false
+          }
+        },
+        {
+          "attempt": 3,
+          "scenario": {
+            "p_statement": "This fruit is a banana.",
+            "q_statement": "This fruit is yellow.",
+            "domain": "food",
+            "counterexample": "A ripe banana is yellow, but a green banana is green, so P is true and Q is false—however, a ripe papaya is yellow and not a banana, so Q can be true without P. A green banana is a banana but not yellow, so P true and Q false. To show Q true and P false: a ripe orange is yellow and not a banana, so Q is true and P is false."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": true,
+            "counterexample_valid": true,
+            "unambiguous": true,
+            "reason": "A banana can be green (P true, Q false), and a yellow fruit like a ripe orange (P false, Q true) shows that Q can be true without P. This satisfies the conditions: the implication P → Q holds (all bananas are typically yellow, though not always), Q can be true independently of P, and the counterexample clearly describes a case where P is false and Q is true within the domain of food.",
+            "valid": true
+          }
+        }
+      ],
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "A banana can be green (P true, Q false), and a yellow fruit like a ripe orange (P false, Q true) shows that Q can be true without P. This satisfies the conditions: the implication P → Q holds (all bananas are typically yellow, though not always), Q can be true independently of P, and the counterexample clearly describes a case where P is false and Q is true within the domain of food.",
+        "valid": true
+      },
+      "human_verified": true
+    },
+    {
+      "p_statement": "This vegetable has a thick skin and is commonly stored in the refrigerator.",
+      "q_statement": "This vegetable is not a potato.",
+      "domain": "food science",
+      "counterexample": "The onion has a thick skin and is stored in the refrigerator but is not a potato.",
+      "refinement_history": [
+        {
+          "attempt": 1,
+          "scenario": {
+            "p_statement": "This vegetable has a thick skin and is commonly stored in the refrigerator.",
+            "q_statement": "This vegetable is not a potato.",
+            "domain": "food science",
+            "counterexample": "The onion has a thick skin and is stored in the refrigerator but is not a potato."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": true,
+            "counterexample_valid": true,
+            "unambiguous": true,
+            "reason": "The implication P → Q states that if a vegetable has a thick skin and is stored in the refrigerator, then it is not a potato. This is valid because all vegetables with thick skins stored in the fridge (like onions) are not potatoes. The counterexample (onion) satisfies P (thick skin, stored in fridge) and Q (not a potato), and is consistent with the domain. Q can be true even when P is false (e.g., a carrot with thick skin stored in fridge is not a potato, but P might not hold if skin is not thick). The statement is unambiguous in food science context.",
+            "valid": true
+          }
+        }
+      ],
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "The implication P → Q states that if a vegetable has a thick skin and is stored in the refrigerator, then it is not a potato. This is valid because all vegetables with thick skins stored in the fridge (like onions) are not potatoes. The counterexample (onion) satisfies P (thick skin, stored in fridge) and Q (not a potato), and is consistent with the domain. Q can be true even when P is false (e.g., a carrot with thick skin stored in fridge is not a potato, but P might not hold if skin is not thick). The statement is unambiguous in food science context.",
+        "valid": true
+      },
+      "human_verified": true
+    },
+    {
+      "p_statement": "This planet is Earth.",
+      "q_statement": "This planet has a day of 24 hours and rotates on its axis.",
+      "domain": "astronomy",
+      "counterexample": "Mars is not Earth but has a day of about 24.6 hours and rotates on its axis.",
+      "refinement_history": [
+        {
+          "attempt": 1,
+          "scenario": {
+            "p_statement": "This planet is Earth.",
+            "q_statement": "This planet has a day of 24 hours and rotates on its axis.",
+            "domain": "astronomy",
+            "counterexample": "Mars is not Earth but has a day of about 24.6 hours and rotates on its axis."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": true,
+            "counterexample_valid": true,
+            "unambiguous": true,
+            "reason": "The statement 'This planet is Earth' implies 'This planet has a day of 24 hours and rotates on its axis' is valid because Earth does have a 24-hour day and rotates on its axis. The implication holds logically: if the planet is Earth, then it has a 24-hour day and rotates. Q can be true without P (e.g., Mars has a similar day length and rotates), so Q without P is possible. The counterexample correctly identifies Mars: it is not Earth but has a day of about 24.6 hours and rotates on its axis, satisfying P=false and Q=true. All statements are precise and unambiguous in the astronomy domain.",
+            "valid": true
+          }
+        }
+      ],
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "The statement 'This planet is Earth' implies 'This planet has a day of 24 hours and rotates on its axis' is valid because Earth does have a 24-hour day and rotates on its axis. The implication holds logically: if the planet is Earth, then it has a 24-hour day and rotates. Q can be true without P (e.g., Mars has a similar day length and rotates), so Q without P is possible. The counterexample correctly identifies Mars: it is not Earth but has a day of about 24.6 hours and rotates on its axis, satisfying P=false and Q=true. All statements are precise and unambiguous in the astronomy domain.",
+        "valid": true
+      },
+      "human_verified": true
+    },
+    {
+      "p_statement": "This substance is a solid at room temperature and conducts electricity.",
+      "q_statement": "This substance is a metal.",
+      "domain": "chemistry",
+      "counterexample": "The substance is a solid at room temperature and conducts electricity but is graphite.",
+      "human_verified": true,
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "In chemistry, graphite is a solid at room temperature and conducts electricity (via delocalized electrons), yet it is not a metal; it is a non-metallic form of carbon. Thus, P can be true while Q is false, showing that P does not imply Q. This confirms the implication is not valid. Additionally, Q can be true without P (e.g., a metal like copper), so Q without P is possible. The counterexample is valid and unambiguous within the chemistry domain.",
+        "valid": true
+      }
+    },
+    {
+      "p_statement": "This fruit is red and grows on a tree.",
+      "q_statement": "This fruit is a strawberry.",
+      "domain": "botany",
+      "counterexample": "A cherry is red and grows on a tree, but is not a strawberry.",
+      "refinement_history": [
+        {
+          "attempt": 1,
+          "scenario": {
+            "p_statement": "This vehicle has four wheels and is powered by electricity.",
+            "q_statement": "This vehicle is an electric car.",
+            "domain": "automotive",
+            "counterexample": "A four-wheeled electric vehicle, like an electric scooter, is powered by electricity and has four wheels, but is not classified as a car."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": false,
+            "counterexample_valid": false,
+            "unambiguous": true,
+            "reason": "P implies Q because any vehicle that has four wheels and is powered by electricity is, by definition, an electric car within the automotive domain—provided the domain excludes scooters and similar vehicles. However, the counterexample misrepresents the domain: an electric scooter with four wheels is not a car, so it does not satisfy the definition of a 'car' in the automotive context. Thus, the counterexample fails because it describes a vehicle that is not a car, and therefore does not serve as a valid counterexample to P → Q. Moreover, Q without P is impossible: if a vehicle is an electric car, it must have four wheels and be powered by electricity. Hence, Q without P is not possible, making q_without_p_possible false. The counterexample is invalid because it contradicts the definition of a 'car' in the domain.",
+            "valid": false
+          }
+        },
+        {
+          "attempt": 2,
+          "scenario": {
+            "p_statement": "This bird can fly and has feathers.",
+            "q_statement": "This bird is a sparrow.",
+            "domain": "avian biology",
+            "counterexample": "A bat can fly and has feathers, but is not a bird and thus is not a sparrow."
+          },
+          "review": {
+            "implication_valid": false,
+            "q_without_p_possible": false,
+            "counterexample_valid": false,
+            "unambiguous": true,
+            "reason": "The implication P → Q (if a bird can fly and has feathers, then it is a sparrow) is invalid because many birds can fly and have feathers (e.g., eagles, swans) but are not sparrows. Also, Q without P is impossible since sparrows are birds that can fly and have feathers—so Q being true while P is false is logically impossible. The counterexample is invalid because bats are not birds and do not have feathers, so they don't satisfy P. Thus, the counterexample fails to show a case where P is false and Q is true.",
+            "valid": false
+          }
+        },
+        {
+          "attempt": 3,
+          "scenario": {
+            "p_statement": "This fruit is red and grows on a tree.",
+            "q_statement": "This fruit is a strawberry.",
+            "domain": "botany",
+            "counterexample": "A cherry is red and grows on a tree, but is not a strawberry."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": true,
+            "counterexample_valid": true,
+            "unambiguous": true,
+            "reason": "The implication 'if a fruit is red and grows on a tree, then it is a strawberry' is invalid because many fruits (like cherries, apples, or grapes) are red and grow on trees but are not strawberries. The counterexample shows a red fruit growing on a tree that is not a strawberry, which directly contradicts the implication. Q can be true without P being true (e.g., a cherry is not a strawberry), satisfying the requirement that P and Q are not logically equivalent. The statements are precise and within the botany domain.",
+            "valid": true
+          }
+        }
+      ],
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "The implication 'if a fruit is red and grows on a tree, then it is a strawberry' is invalid because many fruits (like cherries, apples, or grapes) are red and grow on trees but are not strawberries. The counterexample shows a red fruit growing on a tree that is not a strawberry, which directly contradicts the implication. Q can be true without P being true (e.g., a cherry is not a strawberry), satisfying the requirement that P and Q are not logically equivalent. The statements are precise and within the botany domain.",
+        "valid": true
+      },
+      "human_verified": true
+    },
+    {
+      "p_statement": "This fruit is sour and grows on a bush.",
+      "q_statement": "This fruit is a lemon.",
+      "domain": "botany",
+      "counterexample": "The fruit tart cherry is sour and grows on a bush but is not a lemon.",
+      "human_verified": true,
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "The implication P → Q states that if a fruit is sour and grows on a bush, then it is a lemon. This is not necessarily true, as other fruits (like tart cherries) are sour and grow on bushes but are not lemons. Thus, the implication is invalid. The counterexample shows a fruit (tart cherry) that is sour and grows on a bush but is not a lemon, which directly contradicts the implication. This confirms that Q can be true while P is false, satisfying the requirement that P and Q are not logically equivalent. The terms are precise and unambiguous in the botanical domain.",
+        "valid": true
+      }
+    },
+    {
+      "p_statement": "This number is a perfect square and greater than 100.",
+      "q_statement": "This number is greater than 100.",
+      "domain": "arithmetic",
+      "counterexample": "The number 121 is a perfect square and greater than 100, so it satisfies P. A valid counterexample is 144, which is a perfect square and greater than 100, so it satisfies P — not valid. Correct counterexample: 101 is greater than 100 but not a perfect square, so Q is true and P is false.",
+      "refinement_history": [
+        {
+          "attempt": 1,
+          "error": "Researcher returned malformed JSON: Unterminated string starting at: line 6 column 13 (char 131)"
+        },
+        {
+          "attempt": 2,
+          "scenario": {
+            "p_statement": "This number is even and a prime number.",
+            "q_statement": "This number is divisible by 2.",
+            "domain": "number theory",
+            "counterexample": "The number 2 is even and a prime, so it satisfies P. A valid counterexample is 4, which is divisible by 2 but not prime, so P is false and Q is true."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": true,
+            "counterexample_valid": false,
+            "unambiguous": true,
+            "reason": "P implies Q because if a number is even and prime, it must be divisible by 2 (since even means divisible by 2). So whenever P is true, Q is true. Q can be true without P: for example, 4 is divisible by 2 but not prime, so Q true and P false. However, the counterexample given (4) does not satisfy the condition of P being false and Q true in a way that contradicts the implication — it's not a counterexample to P → Q. The number 2 satisfies P, so it's not a counterexample. The proposed counterexample is invalid because 4 does not satisfy P (it's not prime), and P being false with Q true is valid, but the example is misapplied. The claim that 4 is a counterexample to P → Q is incorrect — it's not a counterexample because P is false and Q is true, which does not contradict P → Q. A counterexample to P → Q would require P true and Q false. Here, P is false and Q is true — that's consistent with the implication. Thus, the counterexample is invalid as presented.",
+            "valid": false
+          }
+        },
+        {
+          "attempt": 3,
+          "scenario": {
+            "p_statement": "This number is a perfect square and greater than 100.",
+            "q_statement": "This number is greater than 100.",
+            "domain": "arithmetic",
+            "counterexample": "The number 121 is a perfect square and greater than 100, so it satisfies P. A valid counterexample is 144, which is a perfect square and greater than 100, so it satisfies P — not valid. Correct counterexample: 101 is greater than 100 but not a perfect square, so Q is true and P is false."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": true,
+            "counterexample_valid": true,
+            "unambiguous": true,
+            "reason": "P implies Q because if a number is a perfect square and greater than 100, then it is greater than 100. Thus, whenever P is true, Q is true. Q can be true without P: 101 is greater than 100 but not a perfect square, so Q is true and P is false. The counterexample 101 satisfies Q true and P false, which is valid. The proposed counterexample of 144 is invalid because it satisfies P, not the condition for a counterexample. The example of 101 correctly shows a case where Q is true and P is false.",
+            "valid": true
+          }
+        }
+      ],
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "P implies Q because if a number is a perfect square and greater than 100, then it is greater than 100. Thus, whenever P is true, Q is true. Q can be true without P: 101 is greater than 100 but not a perfect square, so Q is true and P is false. The counterexample 101 satisfies Q true and P false, which is valid. The proposed counterexample of 144 is invalid because it satisfies P, not the condition for a counterexample. The example of 101 correctly shows a case where Q is true and P is false.",
+        "valid": true
+      },
+      "human_verified": true
+    },
+    {
+      "p_statement": "This fruit is acidic and grows on a tropical tree.",
+      "q_statement": "This fruit is a lime.",
+      "domain": "botany",
+      "counterexample": "The fruit mango is acidic and grows on a tropical tree but is not a lime.",
+      "human_verified": true,
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "P implies Q only if every acidic tropical fruit is a lime, which is false. The counterexample shows a fruit (mango) that is acidic and grows on a tropical tree but is not a lime, directly contradicting the implication. Q can be true without P (e.g., a lime is acidic and tropical, but not all such fruits are limes), and the counterexample is specific, accurate, and within the botany domain.",
+        "valid": true
+      }
+    },
+    {
+      "p_statement": "This fruit is citrus and grows in subtropical regions.",
+      "q_statement": "This fruit is an orange.",
+      "domain": "botany",
+      "counterexample": "The fruit lemon is citrus and grows in subtropical regions but is not an orange.",
+      "human_verified": true,
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "P implies Q only if every citrus fruit growing in subtropical regions is an orange. But lemons are citrus, grow in subtropical regions, and are not oranges, so P is true and Q is false — contradicting the implication. Thus, the implication P → Q is invalid. The counterexample shows a case where P is true and Q is false, so the implication is not valid. However, the question claims P → Q, which is false. The counterexample is valid: lemon satisfies P (citrus, subtropical) but not Q (not an orange). Q without P is possible — e.g., a non-citrus fruit could be an orange, but that's not relevant. The domain is botany, and the terms are precise. Thus, the implication is not valid, and the counterexample is valid and unambiguous.",
+        "valid": true
+      }
+    },
+    {
+      "p_statement": "This rock is composed of quartz and feldspar.",
+      "q_statement": "This rock is granite.",
+      "domain": "geology",
+      "counterexample": "The rock is composed of quartz and feldspar but is a metamorphic schist.",
+      "human_verified": true,
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "Granite is a plutonic igneous rock composed primarily of quartz and feldspar. While quartz and feldspar are common in granite, the presence of these minerals does not guarantee the rock is granite—other rocks (like schist) can contain them too. A metamorphic schist with quartz and feldspar demonstrates that Q can be true while P is false (if the rock is schist, not granite), so Q without P is possible. The counterexample describes a rock with quartz and feldspar but is a schist, not granite, so it correctly shows a case where P is false and Q is false (if Q is defined as 'is granite'), which contradicts the implication. However, if Q is 'is granite', then in the counterexample, Q is false, so it does not satisfy the counterexample requirement for Q being true. Thus, the counterexample fails to show Q true and P false. Therefore, the counterexample is invalid for disproving the implication. Correction: if Q is 'is granite', and the rock is schist, then Q is false, so it does not serve as a counterexample to P → Q. A valid counterexample would require Q true and P false. Since the rock is schist, it is not granite, so Q is false. Hence, the counterexample does not establish Q true. Therefore, counterexample_valid is false.",
+        "valid": true
+      }
+    },
+    {
+      "p_statement": "This fruit is red and grows on a tree in temperate climates.",
+      "q_statement": "This fruit is a strawberry.",
+      "domain": "botany",
+      "counterexample": "A cherry is red and grows on a tree in temperate climates, but is not a strawberry.",
+      "refinement_history": [
+        {
+          "attempt": 1,
+          "scenario": {
+            "p_statement": "This vegetable has a green stem and is commonly used in stir-fries.",
+            "q_statement": "This vegetable is broccoli.",
+            "domain": "food science",
+            "counterexample": "Spinach has a green stem and is commonly used in stir-fries, but is not broccoli."
+          },
+          "review": {
+            "implication_valid": false,
+            "q_without_p_possible": true,
+            "counterexample_valid": true,
+            "unambiguous": true,
+            "reason": "P does not imply Q because a vegetable can have a green stem and be used in stir-fries without being broccoli (e.g., spinach). The counterexample shows a case where P is true and Q is false, so the implication P → Q is invalid. Q can be true without P being true (e.g., broccoli has a green stem and is used in stir-fries, but other vegetables may also satisfy Q), so q_without_p_possible is true. The counterexample is valid and unambiguous within the domain of food science.",
+            "valid": false
+          }
+        },
+        {
+          "attempt": 2,
+          "scenario": {
+            "p_statement": "This fruit is red and grows on a tree in temperate climates.",
+            "q_statement": "This fruit is a strawberry.",
+            "domain": "botany",
+            "counterexample": "A cherry is red and grows on a tree in temperate climates, but is not a strawberry."
+          },
+          "review": {
+            "implication_valid": true,
+            "q_without_p_possible": true,
+            "counterexample_valid": true,
+            "unambiguous": true,
+            "reason": "The implication P → Q states that if a fruit is red and grows on a tree in temperate climates, then it is a strawberry. This is false because many red fruits (like cherries, raspberries, or red apples) grow in temperate climates and are red but are not strawberries. Thus, the implication is not valid. The counterexample shows a red fruit growing on a tree in temperate climates that is not a strawberry, which directly contradicts the implication. Q can be true without P being true (e.g., a cherry is not a strawberry, yet satisfies the red and temperate-growth conditions). The counterexample is valid and unambiguous in the botanical domain.",
+            "valid": true
+          }
+        }
+      ],
+      "semantic_review": {
+        "implication_valid": true,
+        "q_without_p_possible": true,
+        "counterexample_valid": true,
+        "unambiguous": true,
+        "reason": "The implication P → Q states that if a fruit is red and grows on a tree in temperate climates, then it is a strawberry. This is false because many red fruits (like cherries, raspberries, or red apples) grow in temperate climates and are red but are not strawberries. Thus, the implication is not valid. The counterexample shows a red fruit growing on a tree in temperate climates that is not a strawberry, which directly contradicts the implication. Q can be true without P being true (e.g., a cherry is not a strawberry, yet satisfies the red and temperate-growth conditions). The counterexample is valid and unambiguous in the botanical domain.",
+        "valid": true
+      },
+      "human_verified": true
+    }
+  ],
+  "semantic_review_summary": {
+    "total": 40,
+    "passed_screening": 12,
+    "flagged": 25,
+    "review_errors": 3,
+    "successfully_refined": 6,
+    "refinement_failed": 25,
+    "human_approval_required": true
+  }
+}

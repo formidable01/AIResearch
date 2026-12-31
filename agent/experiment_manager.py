@@ -125,6 +125,57 @@ def promote(protected_result, candidate_result):
     if candidate["dataset"] != "validation":
         raise ValueError("Candidate validation result is missing.")
 
+    protected_adapter = protected.get("adapter_path")
+    candidate_adapter = candidate.get("adapter_path")
+    if not isinstance(protected_adapter, str) or not protected_adapter:
+        raise ValueError("Protected result is missing adapter_path.")
+    if not isinstance(candidate_adapter, str) or not candidate_adapter:
+        raise ValueError("Candidate validation result is missing adapter_path.")
+
+    def resolve_adapter(adapter_path):
+        path = Path(adapter_path)
+        if not path.is_absolute():
+            path = ROOT / path
+        return path.resolve()
+
+    if resolve_adapter(protected_adapter) != resolve_adapter(candidate_adapter):
+        return False, (
+            "Rejected: candidate validation and protected results "
+            "reference different adapters."
+        )
+
+    category_counts = {}
+    results = protected.get("results")
+    if not isinstance(results, list):
+        raise ValueError("Protected result is missing results.")
+    for result in results:
+        skill = result.get("skill")
+        correct = result.get("correct")
+        if skill not in category_counts:
+            category_counts[skill] = [0, 0]
+        category_counts[skill][1] += 1
+        category_counts[skill][0] += int(correct is True)
+
+    category_requirements = {
+        "quantifiers": 10,
+        "transitivity": 10,
+        "contrapositive": 10,
+        "converse": 8,
+    }
+    category_failures = []
+    for skill, minimum in category_requirements.items():
+        correct, total = category_counts.get(skill, [0, 0])
+        if total != 10:
+            category_failures.append(
+                f"{skill} has {total}/10 examples instead of 10"
+            )
+        elif correct < minimum:
+            category_failures.append(
+                f"{skill} {correct}/{total} is below {minimum}/{total}"
+            )
+    if category_failures:
+        return False, "Rejected: " + "; ".join(category_failures) + "."
+
     protected_accuracy = protected["accuracy"]
     validation_accuracy = candidate["accuracy"]
     if protected_accuracy < 0.80:
@@ -215,6 +266,13 @@ def main():
     elif args.command == "train":
         adapter_path = args.adapter_path
         adapter_path.mkdir(parents=True, exist_ok=True)
+        data_path = args.data
+        if data_path.is_file():
+            data_path = data_path.parent
+        if not data_path.is_dir():
+            raise FileNotFoundError(
+                f"Training data directory not found: {data_path}"
+            )
         run([
             sys.executable,
             "-m",
@@ -224,7 +282,7 @@ def main():
             "--model",
             STUDENT_MODEL,
             "--data",
-            args.data,
+            data_path,
             "--adapter-path",
             adapter_path,
             "--iters",
@@ -249,10 +307,13 @@ def main():
     elif args.command == "promote":
         accepted, reason = promote(args.protected, args.candidate)
         status = "promoted" if accepted else "rejected"
+        protected_result = load_json(args.protected)
+        adapter_path = protected_result.get("adapter_path")
         record_experiment(
             status,
             candidate=str(args.candidate),
             protected=str(args.protected),
+            adapter=adapter_path,
             reason=reason,
         )
         print(reason)

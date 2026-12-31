@@ -1,0 +1,109 @@
+{
+  "seed_pairs": [
+    {
+      "p_statement": "This fruit is an orange",
+      "q_statement": "This fruit grows on a tree",
+      "domain": "botany",
+      "counterexample": "An apple grows on a tree but is not an orange",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This animal is a kangaroo",
+      "q_statement": "This animal is a mammal",
+      "domain": "zoology",
+      "counterexample": "A cat is a mammal but is not a kangaroo",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This planet is Earth",
+      "q_statement": "This planet is in the Solar System",
+      "domain": "astronomy",
+      "counterexample": "Mars is in the Solar System but is not Earth",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This element is the element silver",
+      "q_statement": "This element appears silver in color",
+      "domain": "chemistry",
+      "counterexample": "Mercury appears silver in color but is not the element silver",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This metal is copper",
+      "q_statement": "This metal conducts electricity",
+      "domain": "chemistry",
+      "counterexample": "Aluminum conducts electricity but is not copper",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This bird is a penguin",
+      "q_statement": "This bird has feathers",
+      "domain": "zoology",
+      "counterexample": "An eagle has feathers but is not a penguin",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This shape is a square",
+      "q_statement": "This shape has four sides",
+      "domain": "geometry",
+      "counterexample": "A rectangle has four sides but is not a square",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This number is divisible by 12",
+      "q_statement": "This number is divisible by 6",
+      "domain": "arithmetic",
+      "counterexample": "18 is divisible by 6 but is not divisible by 12",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This country is Canada",
+      "q_statement": "This country is in North America",
+      "domain": "geography",
+      "counterexample": "Mexico is a country in North America but is not Canada",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This disease is measles",
+      "q_statement": "This disease causes spots on the skin",
+      "domain": "medicine",
+      "counterexample": "Chickenpox causes spots on the skin but is not measles",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This program is written in Python",
+      "q_statement": "This program runs on a computer",
+      "domain": "programming",
+      "counterexample": "This program is written in C, not Python, but runs on a computer",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This instrument is a violin",
+      "q_statement": "This instrument has strings",
+      "domain": "music",
+      "counterexample": "A guitar has strings but is not a violin",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This mammal is a whale",
+      "q_statement": "This mammal lives in water",
+      "domain": "zoology",
+      "counterexample": "A dolphin lives in water but is not a whale",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This mineral is diamond",
+      "q_statement": "This mineral is hard",
+      "domain": "geology",
+      "counterexample": "Quartz is hard but is not diamond",
+      "human_verified": true
+    },
+    {
+      "p_statement": "This vehicle is a bicycle",
+      "q_statement": "This vehicle has two wheels",
+      "domain": "transportation",
+      "counterexample": "A motorcycle has two wheels but is not a bicycle",
+      "human_verified": true
+    }
+  ]
+}
